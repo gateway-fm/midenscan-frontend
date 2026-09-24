@@ -21,7 +21,6 @@ function MyApp({ Component, pageProps }: AppProps) {
             name="viewport"
             content="width=device-width, initial-scale=1, user-scalable=no"
           />
-          <meta name="coinzilla" content="41146f23c0d51000ae733c4928c92bbb" />
           <link rel="shortcut icon" href="/img/miden.ico" />
           <title>Midenscan - Miden Block Explorer</title>
           <meta
