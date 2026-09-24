@@ -46,7 +46,6 @@ export const initEnvironment = (records = {}): Environment => {
   const store = new Store(source, { gcReleaseBufferSize: 10 });
 
   // Create a new instance of Relay environment for every server-side request
-  // REVIEW_OPENSOURCE: need this?
   if (constants.IS_SERVER_SIDE || constants.IS_LOCAL_DEV) {
     return new Environment({
       configName: "server",
