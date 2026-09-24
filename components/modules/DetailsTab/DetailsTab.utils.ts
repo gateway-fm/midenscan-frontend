@@ -1,0 +1,21 @@
+export enum TabOption {
+  OVERVIEW = "OVERVIEW",
+  NOTES = "NOTES",
+  NOTES_CREATED = "NOTES_CREATED",
+  NOTES_CONSUMED = "NOTES_CONSUMED",
+  NOTES_ISSUED = "NOTES_ISSUED",
+  ACCOUNT_UPDATES = "ACCOUNT_UPDATES",
+  ACCOUNT_VAULT_ASSETS = "ACCOUNT_VAULT_ASSETS",
+  ACCOUNT_CODE = "ACCOUNT_CODE",
+  ACCOUNT_STORAGE_SLOTS = "ACCOUNT_STORAGE_SLOTS",
+  TRANSACTIONS = "TRANSACTIONS",
+  NOTE_ASSETS = "NOTE_ASSETS",
+  NOTE_SCRIPT = "NOTE_SCRIPT",
+}
+
+export type TabMeta = {
+  option: TabOption;
+  displayName: string;
+  displayCount: Nullable<number>;
+  displayIsVerified: Nullable<boolean>;
+};
