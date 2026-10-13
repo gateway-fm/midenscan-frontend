@@ -38,6 +38,8 @@ if (MIDEN_NETWORK_RAW === "testnet" || MIDEN_NETWORK_RAW === "") {
   MIDEN_NETWORK = MidenNetworkType.TESTNET;
 } else if (MIDEN_NETWORK_RAW === "devnet") {
   MIDEN_NETWORK = MidenNetworkType.DEVNET;
+} else if (MIDEN_NETWORK_RAW === "mainnet") {
+  MIDEN_NETWORK = MidenNetworkType.MAINNET;
 } else {
   assert.fail("Invalid value from MIDEN_NETWORK");
 }

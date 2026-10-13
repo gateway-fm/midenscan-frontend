@@ -5,7 +5,9 @@ import { MidenNetworkType } from "libs/types";
 export const VERIFIER_SOURCE = "midenscan";
 
 /** Network id of the verification service for the network this explorer indexes. */
-export function verifierNetworkId(network: MidenNetworkType = MIDEN_NETWORK): "mtst" | "mdev" {
+export function verifierNetworkId(network: MidenNetworkType = MIDEN_NETWORK): "mm" | "mtst" | "mdev" {
+  // bech32 network prefixes from miden-protocol NetworkId: mainnet "mm", testnet "mtst", devnet "mdev".
+  if (network === MidenNetworkType.MAINNET) return "mm";
   return network === MidenNetworkType.DEVNET ? "mdev" : "mtst";
 }
 
