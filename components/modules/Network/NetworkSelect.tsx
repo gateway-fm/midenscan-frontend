@@ -12,8 +12,8 @@ type NetworkOption = {
   midenscanURL: string;
 };
 
-// DEVNOTE: network options selectable from the dropdown
-const NETWORK_OPTIONS_VISIBLE: NetworkOption[] = [
+// DEVNOTE: network options selectable from the dropdown on every explorer
+const NETWORK_OPTIONS_PUBLIC: NetworkOption[] = [
   {
     name: "Testnet",
     network: MidenNetworkType.TESTNET,
@@ -24,14 +24,24 @@ const NETWORK_OPTIONS_VISIBLE: NetworkOption[] = [
     network: MidenNetworkType.DEVNET,
     midenscanURL: "https://devnet.midenscan.com",
   },
-  {
-    name: "Mainnet",
-    network: MidenNetworkType.MAINNET,
-    midenscanURL: "https://explorer.cedar.miden.io",
-  },
 ];
 
-const NETWORK_OPTIONS_ALL = [...NETWORK_OPTIONS_VISIBLE];
+// DEVNOTE: the partner mainnet is a quiet launch. Its entry is only listed on
+// the mainnet explorer itself, so the public testnet/devnet dropdowns do not
+// advertise the mainnet explorer name. Move it into NETWORK_OPTIONS_PUBLIC at
+// the public launch.
+const NETWORK_OPTION_MAINNET: NetworkOption = {
+  name: "Mainnet",
+  network: MidenNetworkType.MAINNET,
+  midenscanURL: "https://explorer.cedar.miden.io",
+};
+
+const NETWORK_OPTIONS_VISIBLE: NetworkOption[] =
+  config.MIDEN_NETWORK === MidenNetworkType.MAINNET
+    ? [...NETWORK_OPTIONS_PUBLIC, NETWORK_OPTION_MAINNET]
+    : NETWORK_OPTIONS_PUBLIC;
+
+const NETWORK_OPTIONS_ALL = [...NETWORK_OPTIONS_PUBLIC, NETWORK_OPTION_MAINNET];
 
 export function NetworkSelect() {
   const currentNetwork =
