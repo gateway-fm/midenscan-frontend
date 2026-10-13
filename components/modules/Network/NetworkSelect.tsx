@@ -24,6 +24,11 @@ const NETWORK_OPTIONS_VISIBLE: NetworkOption[] = [
     network: MidenNetworkType.DEVNET,
     midenscanURL: "https://devnet.midenscan.com",
   },
+  {
+    name: "Mainnet",
+    network: MidenNetworkType.MAINNET,
+    midenscanURL: "https://explorer.cedar.miden.io",
+  },
 ];
 
 const NETWORK_OPTIONS_ALL = [...NETWORK_OPTIONS_VISIBLE];
