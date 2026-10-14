@@ -41,7 +41,11 @@ jobs:
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
         with:
           context: .
-          platforms: linux/amd64,linux/arm64
+          # amd64 only for now: the arm64 leg runs under QEMU on the GitHub runner and
+          # has hung in `npm ci` since 2026-10-13 ("qemu: uncaught target signal 4
+          # (Illegal instruction)"), killing the whole release. Every host that runs
+          # the explorer is amd64. arm64 returns on native arm64 runners (follow-up).
+          platforms: linux/amd64
           push: true
           tags: |
             gatewayfm/midenscan-frontend:${{ steps.bump_tag.outputs.new_tag }}
