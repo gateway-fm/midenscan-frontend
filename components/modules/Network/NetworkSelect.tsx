@@ -31,9 +31,9 @@ const NETWORK_OPTIONS_PUBLIC: NetworkOption[] = [
 // advertise the mainnet explorer name. Move it into NETWORK_OPTIONS_PUBLIC at
 // the public launch.
 const NETWORK_OPTION_MAINNET: NetworkOption = {
-  name: "Cedar",
+  name: "Mainnet",
   network: MidenNetworkType.MAINNET,
-  midenscanURL: "https://explorer.cedar.miden.io",
+  midenscanURL: "https://explorer.mainnet.miden.io",
 };
 
 const NETWORK_OPTIONS_VISIBLE: NetworkOption[] =
