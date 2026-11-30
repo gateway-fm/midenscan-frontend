@@ -19,7 +19,7 @@
     "@popperjs/core": "^2.11.6",
     "@tanem/react-nprogress": "^5.0.14",
     "autoprefixer": "^10.4.8",
-    "axios": "^1.15.0",
+    "axios": "^1.21.1",
     "bignumber.js": "^9.1.1",
     "dompurify": "^3.3.0",
     "graphql": "^16.6.0",
