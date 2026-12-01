@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Pin Node to >= 22.23.2 (security release)
-FROM node:22.23.2-alpine AS builder
+FROM node:22.23.4-alpine AS builder
 
 WORKDIR /app
 
@@ -11,7 +11,7 @@ RUN npm ci
 COPY ./ ./
 RUN npm run build
 
-FROM node:22.23.2-alpine AS runner
+FROM node:22.23.4-alpine AS runner
 
 # Patch openssl (libssl3/libcrypto3) for CVE-2026-45447
 # (PKCS#7/S/MIME use-after-free). Scoped upgrade to >= 3.5.7-r0; do not
