@@ -60,14 +60,3 @@ jobs:
           name: ${{ steps.bump_tag.outputs.new_tag }}
           body: ${{ steps.bump_tag.outputs.changelog }}
           token: ${{ secrets.GITHUB_TOKEN }}
-
-
-      - name: Send notification to Slack
-        uses: skolobov/gh-action-slack@e4e71685b9b239384b0f676a63c32367f59c2522 # v1.2.2
-        with:
-          status: ${{ job.status }}
-          steps: ${{ toJson(steps) }}
-          channel: "#midenscan-builds"
-        env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-        if: failure()
