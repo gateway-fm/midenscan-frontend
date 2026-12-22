@@ -43,7 +43,7 @@ run time from `window.__ENV__` or the process environment.
 
 | Variable | Purpose | Example |
 | --- | --- | --- |
-| `NEXT_PUBLIC_GRAPHQL_URL` | Midenscan GraphQL endpoint | `https://graphql-testnet.midenscan.com` |
+| `NEXT_PUBLIC_GRAPHQL_URL` | Midenscan GraphQL endpoint | `https://scan-backend-testnet-miden.eu-central-8.gateway.fm/graphql` |
 | `NEXT_PUBLIC_MIDEN_NETWORK` | `testnet` or `devnet`, selects branding and links | `testnet` |
 | `NEXT_PUBLIC_VERIFIER_URL` | Web verifier used by "Verify" links (optional) | see `.env.development` |
 
@@ -78,7 +78,7 @@ npm run start
 ```bash
 docker build -t midenscan-frontend .
 docker run -p 3000:3000 \
-  -e GRAPHQL_URL=https://graphql-testnet.midenscan.com \
+  -e GRAPHQL_URL=https://scan-backend-testnet-miden.eu-central-8.gateway.fm/graphql \
   -e MIDEN_NETWORK=testnet \
   midenscan-frontend
 ```
