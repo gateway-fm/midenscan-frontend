@@ -47,9 +47,8 @@ export function TransactionPageOutputNotesTab({
             />
           </TransactionNoteCell>
           <TransactionNoteTypeAndTagCells
-            note={note}
-            missingLabel="Erased"
-            missingTooltipMessage={tooltipMessages.OUTPUT_NOTE_ERASED}
+            noteType={note?.note_type ?? null}
+            noteTag={note?.note_tag}
           />
         </tr>
       ))}

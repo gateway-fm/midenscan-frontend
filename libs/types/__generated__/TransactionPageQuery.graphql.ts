@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<0c4ce88daba4490bfb38a252a271ae18>>
+ * @generated SignedSource<<9358fcedf85c4942ed441714798fd47b>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -185,6 +185,13 @@ return {
               {
                 "alias": null,
                 "args": null,
+                "kind": "ScalarField",
+                "name": "erased",
+                "storageKey": null
+              },
+              {
+                "alias": null,
+                "args": null,
                 "concreteType": "Note",
                 "kind": "LinkedField",
                 "name": "note",
@@ -281,12 +288,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "05a14dce4b16e2b537380ca467bad63c",
+    "cacheID": "8fa29d8a6d2d4cbf95619e20bb65ffb9",
     "id": null,
     "metadata": {},
     "name": "TransactionPageQuery",
     "operationKind": "query",
-    "text": "query TransactionPageQuery(\n  $input: TransactionInput!\n) {\n  transaction(input: $input) {\n    transaction_id\n    input_notes {\n      __typename\n    }\n    output_notes {\n      __typename\n    }\n    ...TransactionPageOverviewTabFragment_transaction\n    ...TransactionPageInputNotesTabFragment_transaction\n    ...TransactionPageOutputNotesTabFragment_transaction\n    id\n  }\n}\n\nfragment TransactionPageInputNotesTabFragment_transaction on Transaction {\n  input_notes {\n    nullifier\n    note {\n      note_id\n      note_type\n      note_tag\n      id\n    }\n  }\n}\n\nfragment TransactionPageOutputNotesTabFragment_transaction on Transaction {\n  output_notes {\n    note_id\n    note {\n      note_type\n      note_tag\n      id\n    }\n  }\n}\n\nfragment TransactionPageOverviewTabFragment_transaction on Transaction {\n  transaction_id\n  account_bech\n  block_number\n  transaction_index\n  block {\n    timestamp\n    number_of_transactions\n    id\n  }\n}\n"
+    "text": "query TransactionPageQuery(\n  $input: TransactionInput!\n) {\n  transaction(input: $input) {\n    transaction_id\n    input_notes {\n      __typename\n    }\n    output_notes {\n      __typename\n    }\n    ...TransactionPageOverviewTabFragment_transaction\n    ...TransactionPageInputNotesTabFragment_transaction\n    ...TransactionPageOutputNotesTabFragment_transaction\n    id\n  }\n}\n\nfragment TransactionPageInputNotesTabFragment_transaction on Transaction {\n  input_notes {\n    nullifier\n    erased\n    note {\n      note_id\n      note_type\n      note_tag\n      id\n    }\n  }\n}\n\nfragment TransactionPageOutputNotesTabFragment_transaction on Transaction {\n  output_notes {\n    note_id\n    note {\n      note_type\n      note_tag\n      id\n    }\n  }\n}\n\nfragment TransactionPageOverviewTabFragment_transaction on Transaction {\n  transaction_id\n  account_bech\n  block_number\n  transaction_index\n  block {\n    timestamp\n    number_of_transactions\n    id\n  }\n}\n"
   }
 };
 })();

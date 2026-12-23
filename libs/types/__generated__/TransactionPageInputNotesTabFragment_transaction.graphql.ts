@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<006da90ec6ef4df9f7100a44a2e66e78>>
+ * @generated SignedSource<<9caedd430ad2a43a2d461459703bb964>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -13,6 +13,7 @@ export type MidenNoteType = "Private" | "Public" | "%future added value";
 import { FragmentRefs } from "relay-runtime";
 export type TransactionPageInputNotesTabFragment_transaction$data = {
   readonly input_notes: ReadonlyArray<{
+    readonly erased: boolean;
     readonly note: {
       readonly note_id: string;
       readonly note_tag: number;
@@ -46,6 +47,13 @@ const node: ReaderFragment = {
           "args": null,
           "kind": "ScalarField",
           "name": "nullifier",
+          "storageKey": null
+        },
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "erased",
           "storageKey": null
         },
         {
@@ -88,6 +96,6 @@ const node: ReaderFragment = {
   "abstractKey": null
 };
 
-(node as any).hash = "8be776e7ecb921be6b00b225caf8104c";
+(node as any).hash = "5e90c72265813e8a773e01ce93e97aff";
 
 export default node;

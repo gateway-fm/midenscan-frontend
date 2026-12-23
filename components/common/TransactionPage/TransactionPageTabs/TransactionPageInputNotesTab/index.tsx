@@ -15,6 +15,7 @@ const TransactionPageInputNotesTabFragmentGRAPHQL = graphql`
   fragment TransactionPageInputNotesTabFragment_transaction on Transaction {
     input_notes {
       nullifier
+      erased
       note {
         note_id
         note_type
@@ -43,12 +44,12 @@ export function TransactionPageInputNotesTab({
       ]}
       emptyMessage="No notes consumed by this transaction"
     >
-      {transaction.input_notes.map(({ nullifier, note }) => (
+      {transaction.input_notes.map(({ nullifier, erased, note }) => (
         <tr key={nullifier}>
           <TransactionNoteCell>
             <TransactionNoteHash
               hash={nullifier}
-              href={paths.nullifier(nullifier)}
+              href={erased ? undefined : paths.nullifier(nullifier)}
             />
           </TransactionNoteCell>
           <TransactionNoteCell>
@@ -62,9 +63,8 @@ export function TransactionPageInputNotesTab({
             )}
           </TransactionNoteCell>
           <TransactionNoteTypeAndTagCells
-            note={note}
-            missingLabel="Private or erased"
-            missingTooltipMessage={tooltipMessages.INPUT_NOTE_UNLINKED}
+            noteType={note?.note_type ?? (erased ? null : "Private")}
+            noteTag={note?.note_tag}
           />
         </tr>
       ))}

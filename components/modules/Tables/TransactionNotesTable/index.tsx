@@ -12,6 +12,7 @@ import {
 import { NoTableRows } from "components/modules/Tables/NoTableRows";
 import { truncateSmart } from "libs/format";
 import * as paths from "libs/paths";
+import * as tooltipMessages from "libs/tooltipMessages";
 import { MidenNoteType } from "libs/types";
 
 export function TransactionNotesTable({
@@ -92,48 +93,39 @@ export function TransactionNoteHash({
   );
 }
 
-// Type and tag of a note, or the reason why they aren't known.
+// The type is null for erased notes. The tag is only known for notes that were stored on chain.
 export function TransactionNoteTypeAndTagCells({
-  note,
-  missingLabel,
-  missingTooltipMessage,
+  noteType,
+  noteTag,
 }: {
-  note: Nullable<{
-    readonly note_type: MidenNoteType;
-    readonly note_tag: number;
-  }>;
-  missingLabel: string;
-  missingTooltipMessage: string;
+  noteType: Nullable<MidenNoteType>;
+  noteTag: Undefinedable<number>;
 }) {
-  if (note === null) {
-    return (
-      <>
-        <TransactionNoteCell>
-          <TooltipWrapper
-            message={missingTooltipMessage}
-            className="cursor-help text-gray-500 dark:text-gray-400"
-          >
-            {missingLabel}
-          </TooltipWrapper>
-        </TransactionNoteCell>
-        <TransactionNoteCell>-</TransactionNoteCell>
-      </>
-    );
-  }
-
-  const noteTag = note.note_tag.toString();
   return (
     <>
       <TransactionNoteCell>
-        <NoteTypeBadge noteType={note.note_type} />
+        {noteType !== null ? (
+          <NoteTypeBadge noteType={noteType} />
+        ) : (
+          <TooltipWrapper
+            message={tooltipMessages.NOTE_ERASED}
+            className="cursor-help text-gray-500 dark:text-gray-400"
+          >
+            Erased
+          </TooltipWrapper>
+        )}
       </TransactionNoteCell>
       <TransactionNoteCell>
-        <LinkRef
-          href={paths.note_tag(noteTag, TabOption.NOTES)}
-          className="hover:opacity-80 transition-opacity"
-        >
-          <NoteTagBadge tag={noteTag} />
-        </LinkRef>
+        {noteTag !== undefined ? (
+          <LinkRef
+            href={paths.note_tag(noteTag.toString(), TabOption.NOTES)}
+            className="hover:opacity-80 transition-opacity"
+          >
+            <NoteTagBadge tag={noteTag.toString()} />
+          </LinkRef>
+        ) : (
+          "-"
+        )}
       </TransactionNoteCell>
     </>
   );
