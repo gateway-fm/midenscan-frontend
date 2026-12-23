@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<42e883c0b244e1b3b62b226452c1d43c>>
+ * @generated SignedSource<<0c4ce88daba4490bfb38a252a271ae18>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -245,28 +245,33 @@ return {
             "alias": null,
             "args": null,
             "kind": "ScalarField",
-            "name": "timestamp",
-            "storageKey": null
-          },
-          {
-            "alias": null,
-            "args": null,
-            "kind": "ScalarField",
             "name": "transaction_index",
             "storageKey": null
           },
           {
             "alias": null,
             "args": null,
-            "kind": "ScalarField",
-            "name": "initial_state_commitment",
-            "storageKey": null
-          },
-          {
-            "alias": null,
-            "args": null,
-            "kind": "ScalarField",
-            "name": "final_state_commitment",
+            "concreteType": "Block",
+            "kind": "LinkedField",
+            "name": "block",
+            "plural": false,
+            "selections": [
+              {
+                "alias": null,
+                "args": null,
+                "kind": "ScalarField",
+                "name": "timestamp",
+                "storageKey": null
+              },
+              {
+                "alias": null,
+                "args": null,
+                "kind": "ScalarField",
+                "name": "number_of_transactions",
+                "storageKey": null
+              },
+              (v8/*: any*/)
+            ],
             "storageKey": null
           },
           (v8/*: any*/)
@@ -276,12 +281,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "4fe1dfda03fa407aa650cd5612c4f49a",
+    "cacheID": "05a14dce4b16e2b537380ca467bad63c",
     "id": null,
     "metadata": {},
     "name": "TransactionPageQuery",
     "operationKind": "query",
-    "text": "query TransactionPageQuery(\n  $input: TransactionInput!\n) {\n  transaction(input: $input) {\n    transaction_id\n    input_notes {\n      __typename\n    }\n    output_notes {\n      __typename\n    }\n    ...TransactionPageOverviewTabFragment_transaction\n    ...TransactionPageInputNotesTabFragment_transaction\n    ...TransactionPageOutputNotesTabFragment_transaction\n    id\n  }\n}\n\nfragment TransactionPageInputNotesTabFragment_transaction on Transaction {\n  input_notes {\n    nullifier\n    note {\n      note_id\n      note_type\n      note_tag\n      id\n    }\n  }\n}\n\nfragment TransactionPageOutputNotesTabFragment_transaction on Transaction {\n  output_notes {\n    note_id\n    note {\n      note_type\n      note_tag\n      id\n    }\n  }\n}\n\nfragment TransactionPageOverviewTabFragment_transaction on Transaction {\n  transaction_id\n  account_bech\n  block_number\n  timestamp\n  transaction_index\n  initial_state_commitment\n  final_state_commitment\n}\n"
+    "text": "query TransactionPageQuery(\n  $input: TransactionInput!\n) {\n  transaction(input: $input) {\n    transaction_id\n    input_notes {\n      __typename\n    }\n    output_notes {\n      __typename\n    }\n    ...TransactionPageOverviewTabFragment_transaction\n    ...TransactionPageInputNotesTabFragment_transaction\n    ...TransactionPageOutputNotesTabFragment_transaction\n    id\n  }\n}\n\nfragment TransactionPageInputNotesTabFragment_transaction on Transaction {\n  input_notes {\n    nullifier\n    note {\n      note_id\n      note_type\n      note_tag\n      id\n    }\n  }\n}\n\nfragment TransactionPageOutputNotesTabFragment_transaction on Transaction {\n  output_notes {\n    note_id\n    note {\n      note_type\n      note_tag\n      id\n    }\n  }\n}\n\nfragment TransactionPageOverviewTabFragment_transaction on Transaction {\n  transaction_id\n  account_bech\n  block_number\n  transaction_index\n  block {\n    timestamp\n    number_of_transactions\n    id\n  }\n}\n"
   }
 };
 })();

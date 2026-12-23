@@ -16,10 +16,11 @@ const TransactionPageOverviewTabFragmentGRAPHQL = graphql`
     transaction_id
     account_bech
     block_number
-    timestamp
     transaction_index
-    initial_state_commitment
-    final_state_commitment
+    block {
+      timestamp
+      number_of_transactions
+    }
   }
 `;
 export function TransactionPageOverviewTab({
@@ -52,22 +53,14 @@ export function TransactionPageOverviewTab({
       />
       <HumanTimestampItem
         tooltipMessage={tooltipMessages.BLOCK_TIMESTAMP}
-        timestamp={transaction.timestamp}
+        timestamp={transaction.block.timestamp}
       />
       <BaseItem
         title="Position in Block"
         titleTooltipMsg={tooltipMessages.TRANSACTION_INDEX}
-        displayValue={transaction.transaction_index.toString()}
-      />
-      <HashItem
-        title="Initial Account State"
-        titleTooltipMsg={tooltipMessages.TRANSACTION_INITIAL_STATE}
-        hash={transaction.initial_state_commitment}
-      />
-      <HashItem
-        title="Final Account State"
-        titleTooltipMsg={tooltipMessages.TRANSACTION_FINAL_STATE}
-        hash={transaction.final_state_commitment}
+        displayValue={`${transaction.transaction_index + 1} of ${
+          transaction.block.number_of_transactions
+        }`}
       />
     </dl>
   );

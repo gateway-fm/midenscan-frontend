@@ -522,13 +522,11 @@ type SearchResult {
 
 type Transaction {
   account_bech: String!
+  block: Block!
   block_number: BigIntNumber!
-  final_state_commitment: DigestString!
   id: ID!
-  initial_state_commitment: DigestString!
   input_notes: [TransactionInputNote!]!
   output_notes: [TransactionOutputNote!]!
-  timestamp: BigIntNumber!
   transaction_id: DigestString!
   transaction_index: Int!
 }
@@ -550,7 +548,7 @@ input TransactionInput {
 type TransactionInputNote {
   """
   The consumed note. Null when its nullifier can't be linked to a note, because the note is private
-  or was created and consumed in the same batch.
+  or was erased (created and consumed in the same batch).
   """
   note: Note
   nullifier: DigestString!
@@ -558,7 +556,7 @@ type TransactionInputNote {
 
 type TransactionOutputNote {
   """
-  The created note. Null when it was consumed in the same batch, so it was never included in a block.
+  The created note. Null when it was erased (created and consumed in the same batch).
   """
   note: Note
   note_id: DigestString!

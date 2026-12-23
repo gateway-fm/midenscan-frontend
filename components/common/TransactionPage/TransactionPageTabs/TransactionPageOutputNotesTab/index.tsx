@@ -48,7 +48,7 @@ export function TransactionPageOutputNotesTab({
           </TransactionNoteCell>
           <TransactionNoteTypeAndTagCells
             note={note}
-            missingLabel="Not in a block"
+            missingLabel="Erased"
             missingTooltipMessage={tooltipMessages.OUTPUT_NOTE_ERASED}
           />
         </tr>

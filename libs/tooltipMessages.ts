@@ -100,19 +100,13 @@ export const TRANSACTION =
 export const TRANSACTION_ID = "A unique identifier for a transaction.";
 
 export const TRANSACTION_INDEX =
-  "Position of the transaction in its block, starting from 0.";
-
-export const TRANSACTION_INITIAL_STATE =
-  "Commitment to the account state before the transaction. All zeros if the transaction created the account.";
-
-export const TRANSACTION_FINAL_STATE =
-  "Commitment to the account state after the transaction.";
+  "Position of the transaction among all transactions in its block.";
 
 export const INPUT_NOTE_NULLIFIER =
-  "Marks the note as consumed. It can't be linked to a note if the note is private.";
+  "Marks the note as consumed. It can't be linked to a note if the note is private or erased.";
 
 export const INPUT_NOTE_UNLINKED =
-  "The note is private, or was created and consumed in the same batch.";
+  "The note is private, or was erased: created and consumed in the same batch, so it isn't in any block.";
 
 export const OUTPUT_NOTE_ERASED =
   "The note was created and consumed in the same batch, so it isn't in any block. This is usually the transaction's fee note.";

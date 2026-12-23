@@ -63,7 +63,7 @@ export function TransactionPageInputNotesTab({
           </TransactionNoteCell>
           <TransactionNoteTypeAndTagCells
             note={note}
-            missingLabel="Private or unknown"
+            missingLabel="Private or erased"
             missingTooltipMessage={tooltipMessages.INPUT_NOTE_UNLINKED}
           />
         </tr>
