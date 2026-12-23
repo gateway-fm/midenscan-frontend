@@ -99,6 +99,15 @@ export const TRANSACTION =
 
 export const TRANSACTION_ID = "A unique identifier for a transaction.";
 
+export const TRANSACTION_INDEX =
+  "Position of the transaction among all transactions in its block.";
+
+export const INPUT_NOTE_NULLIFIER =
+  "Marks the note as consumed. For private notes, it can't be linked to a note ID.";
+
+export const NOTE_ERASED =
+  "The note was created and consumed in the same block, so it was never stored on chain. Most erased notes are transaction fee notes.";
+
 export const OWNER_NOTE_ID = "Owner ID of the note.";
 
 export const NOTE_STATUS =

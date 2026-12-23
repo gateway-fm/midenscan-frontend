@@ -2,7 +2,12 @@ import React from "react";
 import { graphql, useFragment } from "react-relay";
 
 import { TransactionPageOverviewTabFragment_transaction$key } from "libs/types/__generated__/TransactionPageOverviewTabFragment_transaction.graphql";
-import { HashItem, BlockNumberItem } from "components/modules/Overview";
+import {
+  BaseItem,
+  HashItem,
+  BlockNumberItem,
+  HumanTimestampItem,
+} from "components/modules/Overview";
 import * as paths from "libs/paths";
 import * as tooltipMessages from "libs/tooltipMessages";
 
@@ -11,6 +16,11 @@ const TransactionPageOverviewTabFragmentGRAPHQL = graphql`
     transaction_id
     account_bech
     block_number
+    transaction_index
+    block {
+      timestamp
+      number_of_transactions
+    }
   }
 `;
 export function TransactionPageOverviewTab({
@@ -40,6 +50,17 @@ export function TransactionPageOverviewTab({
       <BlockNumberItem
         blockNumber={transaction.block_number}
         tooltipMessage={tooltipMessages.TRANSACTION_BLOCK_NUMBER}
+      />
+      <HumanTimestampItem
+        tooltipMessage={tooltipMessages.BLOCK_TIMESTAMP}
+        timestamp={transaction.block.timestamp}
+      />
+      <BaseItem
+        title="Position in Block"
+        titleTooltipMsg={tooltipMessages.TRANSACTION_INDEX}
+        displayValue={`${transaction.transaction_index + 1} of ${
+          transaction.block.number_of_transactions
+        }`}
       />
     </dl>
   );
