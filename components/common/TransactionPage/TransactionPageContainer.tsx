@@ -8,11 +8,15 @@ import * as tooltipMessages from "libs/tooltipMessages";
 type TransactionPageContainerProps = {
   selectedTab: TabOption;
   setSelectedTab: (tabOption: TabOption) => void;
+  inputNotesCount: Nullable<number>;
+  outputNotesCount: Nullable<number>;
   children: React.ReactNode;
 };
 export function TransactionPageContainer({
   selectedTab,
   setSelectedTab,
+  inputNotesCount,
+  outputNotesCount,
   children,
 }: TransactionPageContainerProps) {
   return (
@@ -27,6 +31,18 @@ export function TransactionPageContainer({
               option: TabOption.OVERVIEW,
               displayName: "Overview",
               displayCount: null,
+              displayIsVerified: null,
+            },
+            {
+              option: TabOption.NOTES_CONSUMED,
+              displayName: "Input Notes",
+              displayCount: inputNotesCount,
+              displayIsVerified: null,
+            },
+            {
+              option: TabOption.NOTES_CREATED,
+              displayName: "Output Notes",
+              displayCount: outputNotesCount,
               displayIsVerified: null,
             },
           ]}

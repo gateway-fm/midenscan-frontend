@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<1b7bdd526a0b23420f497e6bf849a5f6>>
+ * @generated SignedSource<<634807d8b14f3eb54a6b46d4beb0ad4c>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -13,7 +13,11 @@ import { FragmentRefs } from "relay-runtime";
 export type TransactionPageOverviewTabFragment_transaction$data = {
   readonly account_bech: string;
   readonly block_number: number;
+  readonly final_state_commitment: string;
+  readonly initial_state_commitment: string;
+  readonly timestamp: number;
   readonly transaction_id: string;
+  readonly transaction_index: number;
   readonly " $fragmentType": "TransactionPageOverviewTabFragment_transaction";
 };
 export type TransactionPageOverviewTabFragment_transaction$key = {
@@ -47,12 +51,40 @@ const node: ReaderFragment = {
       "kind": "ScalarField",
       "name": "block_number",
       "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "timestamp",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "transaction_index",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "initial_state_commitment",
+      "storageKey": null
+    },
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "final_state_commitment",
+      "storageKey": null
     }
   ],
   "type": "Transaction",
   "abstractKey": null
 };
 
-(node as any).hash = "f60323711cc5480a612ed41647fdafba";
+(node as any).hash = "1cc7b823271417ca8c47ba29eff62de3";
 
 export default node;

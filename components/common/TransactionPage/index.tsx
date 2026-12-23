@@ -13,7 +13,15 @@ const TransactionPageQueryGRAPHQL = graphql`
   query TransactionPageQuery($input: TransactionInput!) {
     transaction(input: $input) {
       transaction_id
+      input_notes {
+        __typename
+      }
+      output_notes {
+        __typename
+      }
       ...TransactionPageOverviewTabFragment_transaction
+      ...TransactionPageInputNotesTabFragment_transaction
+      ...TransactionPageOutputNotesTabFragment_transaction
     }
   }
 `;
@@ -32,6 +40,8 @@ function TransactionPageInner({ transactionId }: { transactionId: string }) {
     <TransactionPageContainer
       selectedTab={selectedTab}
       setSelectedTab={setSelectedTab}
+      inputNotesCount={transactionData.transaction.input_notes.length}
+      outputNotesCount={transactionData.transaction.output_notes.length}
     >
       <TransactionPageTabs
         selectedTab={selectedTab}

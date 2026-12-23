@@ -7,6 +7,8 @@ export function TransactionPageSkeleton() {
     <TransactionPageContainer
       selectedTab={TabOption.OVERVIEW}
       setSelectedTab={() => {}}
+      inputNotesCount={null}
+      outputNotesCount={null}
     >
       <TransactionPageOverviewTabSkeleton />
     </TransactionPageContainer>
